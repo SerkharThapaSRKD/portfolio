@@ -54,95 +54,64 @@ export default function AboutSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-gradient">About Me</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-orange-500">
+            About Me
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-neon-cyan to-neon-purple mx-auto rounded-full" />
+          <div className="w-24 h-1 bg-orange-500 mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Side - QA Visual */}
+        <div className="grid lg:grid-cols-1 gap-16 items-center max-w-3xl mx-auto">
+          {/* Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative">
-            <div className="relative w-80 h-80 mx-auto">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple opacity-30 blur-2xl animate-pulse" />
-              <div className="absolute inset-0 rounded-full border-2 border-neon-cyan/30 animate-spin-slow" />
-              <div
-                className="absolute inset-4 rounded-full border-2 border-neon-purple/30 animate-spin-slow"
-                style={{ animationDirection: "reverse" }}
-              />
-
-              <div className="absolute inset-8 rounded-full glass-strong neon-border flex items-center justify-center overflow-hidden">
-                <img
-                  src="/sekhar.jpg"
-                  alt="Profile"
-                  className="w-full h-full object-cover rounded-full"
-                />
-              </div>
-
-              {/* Floating QA Tags */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 px-4 py-2 glass rounded-full text-sm text-neon-cyan">
-                Postman
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity }}
-                className="absolute top-1/2 -left-8 px-4 py-2 glass rounded-full text-sm text-neon-purple">
-                Selenium
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -bottom-4 left-1/4 px-4 py-2 glass rounded-full text-sm text-neon-pink">
-                SQL
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Right Side - QA Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}>
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              I am a detail-oriented{" "}
-              <strong>QA Engineer and Tech Enthusiast</strong> with hands-on
-              experience in manual testing, API testing, SQL validation, and
-              Agile Scrum environments. I focus on understanding requirements,
-              designing effective test cases, and identifying defects early to
-              ensure high-quality software delivery. I enjoy collaborating with
-              developers and product owners to build reliable, user-focused,
-              bug-free applications.
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}>
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              Hey! I'm <strong className="text-orange-500 text-xl">Sekhar</strong>, a passionate{" "}
+              <strong className="text-foreground">QA Engineer & Full-Stack Developer</strong> with a mission to build reliable, user-focused software. 
             </p>
 
-            {/* QA Highlight Cards */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="bg-gradient-to-r from-orange-500/10 to-amber-600/10 rounded-2xl p-6 mb-8 border border-orange-300/30">
+              <p className="text-muted-foreground leading-relaxed">
+                I love the detective work of finding bugs before they reach users. From crafting detailed test cases 
+                and validating APIs with Postman, to writing SQL queries and collaborating in Agile teams — I bring 
+                a thorough, methodical approach to quality assurance. When I'm not testing, I'm building full-stack 
+                applications with React, Node.js, and MongoDB!
+              </p>
+            </div>
+
+            <p className="text-center text-muted-foreground mb-12 font-medium">
+              ✨ <span className="text-orange-500">What I bring to the table:</span> ✨
+            </p>
+
+            {/* Highlight Cards */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {highlights.map((item, index) => (
                 <motion.div
                   key={item.title}
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                  className="p-4 glass rounded-xl hover-lift group">
-                  <item.icon className="w-8 h-8 text-neon-cyan mb-3 group-hover:text-neon-purple transition-colors" />
-                  <h3 className="font-semibold mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  className="p-4 glass rounded-2xl hover-lift group border border-orange-300/40 hover:border-orange-400/60">
+                  <item.icon className="w-8 h-8 text-orange-500 mb-3 group-hover:scale-110 transition-all group-hover:text-orange-600" />
+                  <h3 className="font-semibold mb-1 text-foreground text-sm">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 1.2 }}
+              className="mt-12 text-center">
+              <p className="text-muted-foreground italic mb-4">
+                "Quality is not an act, it is a habit." — Building better software, one test at a time! 🚀
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </div>
-
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-neon-purple/5 rounded-full blur-3xl -translate-y-1/2" />
     </section>
   );
 }

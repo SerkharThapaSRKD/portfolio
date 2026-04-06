@@ -19,11 +19,11 @@ const projects = [
     emoji: '🛒',
   },
   {
-    title: 'AI Dashboard',
-    description: 'An intelligent analytics dashboard with machine learning predictions and interactive data visualizations.',
-    tags: ['Python', 'React', 'D3.js', 'TensorFlow'],
+    title: 'QA Testing Suite',
+    description: 'Comprehensive testing framework with automated API tests, SQL validation, and regression testing capabilities.',
+    tags: ['Selenium', 'Postman', 'Python', 'SQL'],
     color: 'from-neon-pink to-orange-500',
-    emoji: '🤖',
+    emoji: '🧪',
   },
   {
     title: 'Social Media App',
@@ -48,11 +48,11 @@ function ProjectCard({ project, index, isActive }: { project: typeof projects[0]
     >
       <div className="glass rounded-2xl overflow-hidden group hover-lift">
         {/* Project Visual */}
-        <div className={`h-48 bg-gradient-to-br ${project.color} relative overflow-hidden`}>
+        <div className="h-48 bg-slate-700 relative overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center text-8xl opacity-50 group-hover:scale-125 transition-transform duration-500">
             {project.emoji}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-50" />
           
           {/* Hover Actions */}
           <motion.div 
@@ -63,14 +63,14 @@ function ProjectCard({ project, index, isActive }: { project: typeof projects[0]
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="p-3 glass rounded-full neon-border"
+              className="p-3 glass rounded-full border border-orange-500/50"
             >
               <Github className="w-6 h-6 text-foreground" />
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="p-3 glass rounded-full neon-border"
+              className="p-3 glass rounded-full border border-orange-500/50"
             >
               <ExternalLink className="w-6 h-6 text-foreground" />
             </motion.button>
@@ -116,10 +116,13 @@ export default function ProjectsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-gradient">Featured Projects</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-orange-500">
+            Work I'm Proud Of
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-neon-cyan to-neon-purple mx-auto rounded-full" />
+          <div className="w-24 h-1 bg-orange-500 mx-auto rounded-full" />
+          <p className="text-muted-foreground mt-6 text-lg max-w-2xl mx-auto">
+            A showcase of projects where I've tested quality assurance, built full-stack solutions, and made an impact.
+          </p>
         </motion.div>
 
         {/* Project Carousel */}
@@ -143,7 +146,7 @@ export default function ProjectsSection() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={prevProject}
-              className="p-3 glass rounded-full neon-border"
+              className="p-3 glass rounded-full border border-orange-500/50"
             >
               <ChevronLeft className="w-6 h-6 text-foreground" />
             </motion.button>
@@ -166,16 +169,13 @@ export default function ProjectsSection() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={nextProject}
-              className="p-3 glass rounded-full neon-border"
+              className="p-3 glass rounded-full border border-orange-500/50"
             >
               <ChevronRight className="w-6 h-6 text-foreground" />
             </motion.button>
           </div>
         </div>
       </div>
-
-      {/* Background Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-cyan/5 rounded-full blur-3xl" />
     </section>
   );
 }

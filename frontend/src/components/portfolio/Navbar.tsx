@@ -48,7 +48,7 @@ export default function Navbar() {
         <motion.a
           href="#home"
           whileHover={{ scale: 1.05 }}
-          className="font-display text-2xl font-bold text-gradient">
+          className="font-display text-2xl font-bold text-orange-500">
           Sekhar SRKD
         </motion.a>
 
@@ -61,16 +61,16 @@ export default function Navbar() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              className={`relative text-sm font-medium transition-colors hover:text-neon-cyan ${
+              className={`relative text-sm font-medium transition-colors hover:text-orange-500 ${
                 activeSection === link.href.slice(1)
-                  ? "text-neon-cyan"
+                  ? "text-orange-500"
                   : "text-foreground/80"
               }`}>
               {link.name}
               {activeSection === link.href.slice(1) && (
                 <motion.span
                   layoutId="activeIndicator"
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-neon-cyan to-neon-purple"
+                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-orange-500"
                 />
               )}
             </motion.a>

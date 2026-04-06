@@ -6,43 +6,43 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
+    --background: 25 40% 12%;
+    --foreground: 30 40% 94%;
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 25 40% 16%;
+    --card-foreground: 30 40% 94%;
 
-    --popover: 222 47% 6%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 25 40% 14%;
+    --popover-foreground: 30 40% 94%;
 
-    --primary: 186 100% 50%;
-    --primary-foreground: 222 47% 4%;
+    --primary: 28 95% 55%;
+    --primary-foreground: 25 40% 12%;
 
-    --secondary: 270 100% 65%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 10 85% 60%;
+    --secondary-foreground: 25 40% 12%;
 
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 30 20% 35%;
+    --muted-foreground: 30 15% 60%;
 
-    --accent: 186 100% 50%;
-    --accent-foreground: 222 47% 4%;
+    --accent: 28 95% 55%;
+    --accent-foreground: 25 40% 12%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 30 40% 94%;
 
-    --border: 217 32% 20%;
-    --input: 217 32% 17%;
-    --ring: 186 100% 50%;
+    --border: 30 20% 25%;
+    --input: 30 20% 20%;
+    --ring: 28 95% 55%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    /* Custom colors */
-    --neon-cyan: 186 100% 50%;
-    --neon-purple: 270 100% 65%;
-    --neon-pink: 330 100% 65%;
-    --cosmic-dark: 222 47% 4%;
-    --cosmic-deep: 222 47% 8%;
-    --glass: 222 47% 15%;
+    /* Custom colors - Warm palette */
+    --neon-cyan: 28 95% 55%;
+    --neon-purple: 10 85% 60%;
+    --neon-pink: 8 90% 65%;
+    --cosmic-dark: 25 40% 12%;
+    --cosmic-deep: 25 40% 16%;
+    --glass: 30 30% 20%;
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
@@ -100,19 +100,12 @@
   }
 
   .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--neon-cyan));
   }
 
   .text-gradient-animated {
-    background: linear-gradient(90deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)), hsl(var(--neon-pink)), hsl(var(--neon-cyan)));
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 4s ease infinite;
+    color: hsl(var(--foreground));
+    font-weight: 700;
   }
 
   .glass {
@@ -156,11 +149,6 @@
   .pulse-glow {
     animation: pulse-glow 2s ease-in-out infinite;
   }
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 @keyframes float {
